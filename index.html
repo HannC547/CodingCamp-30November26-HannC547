@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Life Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="wrap">
+
+    <!-- 1. GREETING + SKYLINE + WEATHER -->
+    <section id="hero" class="hero">
+      <canvas id="sky"></canvas>
+
+      <div id="weather" class="weather" role="button" tabindex="0" title="Klik untuk mencoba tampilan cuaca lain">
+        <canvas id="w-icon" width="16" height="16"></canvas>
+        <div>
+          <div id="w-temp" class="w-temp">--°C</div>
+          <div id="w-label" class="w-label">Memuat...</div>
+        </div>
+      </div>
+
+      <button id="theme-toggle" class="btn small alt">MODE GELAP</button>
+
+      <div class="clock-panel">
+        <div id="clock" class="clock">00:00:00</div>
+        <div id="date" class="date"></div>
+        <h1 id="greeting" class="greeting"></h1>
+        <div class="row center name-row">
+          <input id="name-input" type="text" placeholder="Nama kamu" maxlength="20" aria-label="Nama kamu">
+          <button id="name-save" class="btn small">Simpan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FOCUS TIMER (JAM PASIR) -->
+    <section class="card timer-card">
+      <h2>Focus Timer</h2>
+      <div class="timer-body">
+        <div id="glass-wrap" class="glass-wrap"><canvas id="glass" width="28" height="46"></canvas></div>
+        <div class="timer-side">
+          <div id="timer" class="timer">25:00</div>
+          <div class="row">
+            <button id="start" class="btn">Start</button>
+            <button id="stop" class="btn alt">Stop</button>
+            <button id="reset" class="btn alt">Reset</button>
+          </div>
+          <div class="row minutes">
+            <label for="minutes-input">Menit</label>
+            <input id="minutes-input" type="number" min="1" max="180" value="25">
+            <button id="minutes-save" class="btn small alt">Set</button>
+          </div>
+          <p id="timer-msg" class="msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TO-DO LIST (hujan muncul di sini) -->
+    <section id="tasks-card" class="card tasks-card">
+      <canvas id="rain" class="rain"></canvas>
+      <div class="card-inner">
+        <h2>Tasks</h2>
+        <div class="row">
+          <input id="task-input" type="text" placeholder="Tambah tugas baru..." aria-label="Tugas baru">
+          <button id="task-add" class="btn">Add</button>
+        </div>
+        <ul id="task-list" class="list"></ul>
+      </div>
+    </section>
+
+    <!-- 4. QUICK LINKS -->
+    <section class="card links-card">
+      <h2>Quick Links</h2>
+      <div class="row">
+        <input id="link-name" type="text" placeholder="Nama link" aria-label="Nama link">
+        <input id="link-url" type="text" placeholder="URL (mis. github.com)" aria-label="URL">
+        <button id="link-add" class="btn">Add Link</button>
+      </div>
+      <p id="link-msg" class="msg"></p>
+      <div id="link-list" class="links"></div>
+      <p class="hint">Tersimpan otomatis di browser ini (Local Storage).</p>
+    </section>
+
+  </main>
+  <script src="js/script.js"></script>
+</body>
+</html>
